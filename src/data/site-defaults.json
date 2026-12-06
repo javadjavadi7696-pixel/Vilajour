@@ -1,0 +1,113 @@
+{
+  "texts": {
+    "heroBadge": "رزرو آنلاین اقامتگاه",
+    "heroTitle": "ویلاجور",
+    "heroSubtitle": "اجاره ویلا در سراسر ایران",
+    "sections": {
+      "destinations": "مقاصد پرطرفدار",
+      "premium": "اقامتگاه‌های ممتاز",
+      "premiumSub": "گلچینی از اقامتگاه‌های باکیفیت با میزبان‌های مهمان‌نواز",
+      "budget": "اقامتگاه‌های اقتصادی",
+      "budgetSub": "اقامتگاه‌هایی با کیفیت و نرخ مناسب",
+      "luxury": "ویلاهای لوکس و مجلل",
+      "luxurySub": "ویلاهای لوکس و لاکچری برای مشکل‌پسندها",
+      "amenities": "امکانات اقامتگاه",
+      "reviews": "نظر کاربران",
+      "reviewsSub": "تجربه‌ی واقعی مهمان‌های ویلاجور",
+      "articles": "مجله ویلاجور",
+      "articlesSub": "روایتی ویژه از سفر و ایرانگردی",
+      "host": "میزبان شوید",
+      "hostText": "میزبانان ویلاجور مردم واقعی هستند که فضای اقامتی بیش از نیاز خود را با شرایطی منصفانه به گردشگران اجاره می‌دهند و درآمدی شرافتمندانه کسب می‌کنند. ثبت اقامتگاه رایگان است و تیم ویلاجور از ثبت تا انتشار در کنار شماست.",
+      "hostCta": "توضیحات بیشتر"
+    },
+    "seo": {
+      "title": "اجاره ویلا، آنلاین و مطمئن در ویلاجور",
+      "text1": "سفر تو خون ما ایرانی‌هاست و معمولاً بهترین خاطرات عمرمان در سفرهای خانوادگی و دورهمی‌های دوستانه رقم می‌خورد. اجاره ویلا در شمال، سوئیت در کیش یا اصفهان و شیراز، ویلای استخردار یا کلبه جنگلی، اقامتگاه ارزان‌قیمت یا ویلای لوکس و لاکچری — هر نوع اقامتگاهی را که اراده کنی، در ویلاجور پیدا می‌شود.",
+      "text2": "نظرات مهمان‌های قبلی را مطالعه کن و در نهایت اقامتگاه مطلوبت را به‌صورت آنلاین رزرو کن. با خیال راحت و با اطلاع از قیمت‌ها، یک سفر خوش‌ذوق و مطمئن را تجربه کن."
+    },
+    "footer": {
+      "about": "ویلاجور سامانه‌ی اجاره ویلا، کلبه، سوئیت و اقامتگاه در سراسر ایران است؛ با میزبان‌های تأییدشده، پرداخت شفاف و پشتیبانی هر روزه.",
+      "copyright": "© ۱۴۰۵ ویلاجور — کلیه حقوق این وب‌سایت محفوظ است."
+    }
+  },
+  "settings": {
+    "siteName": "ویلاجور",
+    "logo": "",
+    "heroImage": "",
+    "baseUrl": "https://vilajour.ir",
+    "phone": "",
+    "phoneHref": "",
+    "email": "",
+    "address": "",
+    "instagram": "",
+    "telegram": "",
+    "aparat": "",
+    "whatsapp": "",
+    "colors": {
+      "primary": "#d81f26",
+      "secondary": "#009688",
+      "accent": "#f7c600",
+      "dark": "#1c1c1c",
+      "cream": "#faf8f3"
+    },
+    "typography": {
+      "heroBadge": { "size": 0, "font": "vazir", "color": "" },
+      "heroTitle": { "size": 0, "font": "vazir", "color": "" },
+      "heroSubtitle": { "size": 0, "font": "vazir", "color": "" },
+      "sectionTitle": { "size": 0, "font": "vazir", "color": "" },
+      "sectionSub": { "size": 0, "font": "vazir", "color": "" },
+      "cardText": { "size": 0, "font": "vazir", "color": "" },
+      "buttons": { "size": 0, "font": "vazir", "color": "" },
+      "hostTitle": { "size": 0, "font": "vazir", "color": "" },
+      "hostText": { "size": 0, "font": "vazir", "color": "" },
+      "lmdTitle": { "size": 0, "font": "vazir", "color": "" },
+      "lmdSub": { "size": 0, "font": "vazir", "color": "" },
+      "footerText": { "size": 0, "font": "vazir", "color": "" }
+    },
+    "search": {
+      "destination": "مقصد",
+      "destinationPlaceholder": "می‌خوای کجا بری؟",
+      "dateLabel": "تاریخ ورود و خروج",
+      "datePlaceholder": "انتخاب تاریخ",
+      "guestsLabel": "مسافر",
+      "button": "جست‌وجو",
+      "width": 0,
+      "height": 0,
+      "radius": 999,
+      "background": "",
+      "labelColor": "",
+      "labelSize": 0,
+      "valueColor": "",
+      "valueSize": 0,
+      "buttonColor": "",
+      "buttonTextColor": ""
+    },
+    "map": {
+      "height": 400,
+      "width": 800,
+      "radius": 20,
+      "zoom": 13,
+      "buttonText": "بزن بریم"
+    },
+    "hostSection": {
+      "image": "",
+      "background": "",
+      "textColor": "",
+      "titleSize": 0,
+      "textSize": 0
+    },
+    "lmd": {
+      "title": "ویلاهای لحظه آخری",
+      "sub": "برای امروز و فردا با تخفیف رزرو کن",
+      "note": "اقامتگاه با تخفیف تا پایان امشب",
+      "background": "",
+      "textColor": "",
+      "titleSize": 0,
+      "subSize": 0
+    },
+    "metaTitle": "ویلاجور | اجاره ویلا و اقامتگاه در سراسر ایران",
+    "metaDescription": "رزرو آنلاین ویلا، کلبه و اقامتگاه در سراسر ایران؛ با میزبان‌های تأییدشده، قیمت شفاف و رزرو مطمئن.",
+    "platformIban": "",
+    "platformAccountName": ""
+  }
+}

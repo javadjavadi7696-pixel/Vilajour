@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.logs/
+.tmp/
+*.zip
+
+# دادهٔ زنده و امنیتی پنل مدیریت (نباید در گیت باشد)
+public/api/data/content.json
+public/api/data/auth.json
+public/api/data/bookings.json
+public/api/data/throttle.json
+public/api/audit.log
+public/api/backups/*.json
+/vilajour-data/
+public/uploads/
+
+# پوشه‌های کمکی/خروجی ابزار (سورس نیستند)
+artifacts/
+previews/
+.shots/

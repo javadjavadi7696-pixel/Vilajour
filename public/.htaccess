@@ -1,0 +1,129 @@
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # عمداً RewriteBase ست نشده و شرط‌های DOCUMENT_ROOT حذف شده‌اند تا همین فایل
+  # هم در ریشهٔ دامنه و هم در زیرپوشه (مثلاً example.com/villa) درست کار کند.
+
+  # 1) HTTP -> HTTPS (با احتیاط نسبت به پروکسی/CDN که TLS را پایان می‌دهد)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2) صفحات ویلا با دادهٔ زندهٔ پنل مدیریت (رندر سمت سرور برای SEO)
+  #    /villa/12  ->  api/villa.php?id=12
+  RewriteRule ^villa/([^/]+)/?$ api/villa.php?id=$1 [L,QSA]
+
+  # 2c) نقشهٔ سایت داینامیک از دادهٔ پنل
+  RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
+
+  # 2d) متای سمت سرور برای صفحات عمومی SPA (عنوان/توضیح درست برای کرالر و شبکه‌های اجتماعی)
+  RewriteRule ^magazine/([^/]+)/?$ api/page.php?p=magazine&slug=$1 [L,QSA]
+  RewriteRule ^(about|faq|guide|guarantee|rules|privacy|magazine|support|host|app|search|reviews)/?$ api/page.php?p=$1 [L,QSA]
+
+  # 3) فایل‌ها و پوشه‌های واقعی (assets، تصاویر، seo، sitemap و ...)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 4) مسیرهای شناخته‌شدهٔ SPA: /search، /favorites، /host و ...
+  RewriteCond %{REQUEST_URI} ^/(search|villa|booking|confirmation|trips|favorites|host|account|reviews|support|app|admin|about|faq|guide|guarantee|rules|privacy|magazine)(/|$)
+  RewriteRule ^ index.html [L]
+
+  # 5) هر آدرس دیگری ۴۰۴ واقعی می‌گیرد (نه صفحهٔ اصلی با کد ۲۰۰)
+  RewriteRule ^ api/404.php [L]
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+
+# فایل‌های پیکربندی و مخفی از وب خوانده نشوند (.well-known برای SSL آزاد می‌ماند)
+<FilesMatch "^\.(ht|user\.ini|env|git)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# نوع درست فایل‌های مهم
+AddType application/manifest+json .webmanifest
+AddType application/xml .xml
+AddType image/svg+xml .svg
+AddType image/webp .webp
+AddType image/avif .avif
+
+# هدرهای امنیتی
+<IfModule mod_headers.c>
+  # کرالرها صفحات خصوصی را ایندکس نکنند.
+  SetEnvIf Request_URI "^/(booking|trips|favorites|account|confirmation|admin|reviews)(/|$)" NOINDEX=1
+  Header set X-Robots-Tag "noindex, nofollow" env=NOINDEX
+
+  # اگر TLS در پروکسی/CDN پایان می‌یابد، HSTS هم ست شود.
+  SetEnvIf X-Forwarded-Proto "^https$" VJ_HTTPS=1
+  SetEnvIf HTTPS "^on$" VJ_HTTPS=1
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+  # سیاست کامل: اسکریپت فقط از خود دامنه، فریم فقط از خود دامنه، ابزارهای فعال
+  # محدود شده‌اند و ارتقای خودکار منابع http به https انجام می‌شود.
+  # style-src شامل unsafe-inline است چون استایل‌های درون‌خطی React/Leaflet لازم‌اند.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=VJ_HTTPS
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set Cross-Origin-Resource-Policy "same-site"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+
+# خطاهای PHP در پاسخ چاپ نشوند (روی mod_php؛ برای PHP-FPM همان .user.ini اعمال می‌شود)
+<IfModule mod_php.c>
+  php_flag display_errors Off
+  php_flag display_startup_errors Off
+  php_flag log_errors On
+  php_value error_reporting 32767
+  php_flag expose_php Off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag display_errors Off
+  php_flag log_errors On
+  php_flag expose_php Off
+</IfModule>
+<IfModule mod_php8.c>
+  php_flag display_errors Off
+  php_flag log_errors On
+  php_flag expose_php Off
+</IfModule>
+
+# جلوگیری از دیده‌شدن نسخهٔ قدیمی پس از آپلود build جدید
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+  </FilesMatch>
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Service-Worker-Allowed "/"
+  </FilesMatch>
+</IfModule>
+
+# فشرده‌سازی
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# کش استاتیک‌ها (فایل‌های هش‌دار Vite و تصاویر)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType application/manifest+json "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
